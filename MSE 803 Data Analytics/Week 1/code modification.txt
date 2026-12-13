@@ -1,0 +1,10 @@
+code modification:
+
+
+1- Add a list of number of sold products for each month: []
+
+2-print the month with least sale
+
+3-print the sum of the sales for the whole 6 months
+
+4- print the average sale price of a product for each month (eg. if you sold 80k in Jan and you sold 400 products, the average price of a product was 80,000/400 and so on

@@ -1,0 +1,27 @@
+import pandas as pd
+
+sales = pd.DataFrame({
+    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+    "sales_k": [80, 85, 82, 95, 110, 130],
+    "products_sold": [400, 425, 410, 475, 550, 650]
+})
+
+# 1. Print average monthly sales
+print("Average monthly sales ($k):", round(sales["sales_k"].mean(), 1))
+
+# 2. Print the month with the highest sales
+print("Highest-sales month:", sales.loc[sales["sales_k"].idxmax(), "month"])
+
+# 3. Print the month with the lowest sales
+print("Lowest-sales month:", sales.loc[sales["sales_k"].idxmin(), "month"])
+
+# 4. Print total sales for all six months
+print("Total sales ($k):", sales["sales_k"].sum())
+
+# 5. Calculate the average selling price per product for each month
+sales["average_price"] = (sales["sales_k"] * 1000) / sales["products_sold"]
+
+# Print the average price for each month
+print("\nAverage selling price per product for each month:")
+for index, row in sales.iterrows():
+    print(row["month"], ":", round(row["average_price"], 2))
